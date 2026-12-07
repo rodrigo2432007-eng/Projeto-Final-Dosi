@@ -5,7 +5,7 @@ export const projetos = [
 ];
 
 export function contarProjetos(lista) {
-  return lista.length;
+  return lista.length + 1;
 }
 
 export function filtrarEstado(lista, estado = 'Todos') {
