@@ -1,11 +1,9 @@
 services:
   portal:
-    services:
-  portal:
     image: "${IMAGEM_PORTAL:?Defina a imagem a publicar}"
     pull_policy: never
     restart: unless-stopped
-    ports:      
+    ports:
       - "0.0.0.0:${PORTA_PORTAL:-8088}:80"
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/versao.json || exit 1"]
