@@ -23,3 +23,17 @@ export function filtrarProjetos(lista, termo = '') {
     return texto.toLocaleLowerCase('pt-PT').includes(pesquisa);
   });
 }
+
+export function adicionarProjeto(lista, titulo, categoria, estado) {
+  titulo = titulo.trim();
+  categoria = categoria.trim();
+
+  if (titulo.length < 3 || titulo.length > 60 || categoria === '' ||
+      (estado !== 'Em curso' && estado !== 'Concluído')) {
+    return false;
+  }
+
+  lista.push({ titulo, categoria, estado });
+
+  return true;
+}

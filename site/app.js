@@ -1,4 +1,11 @@
-import { projetos, filtrarProjetos, contarProjetos, filtrarEstado } from './catalogo.js';
+import {
+  projetos,
+  filtrarProjetos,
+  contarProjetos,
+  filtrarEstado,
+  adicionarProjeto
+} from './catalogo.js';
+
 
 const pesquisa = document.querySelector('#pesquisa');
 const estado = document.querySelector('#estado');
@@ -41,3 +48,31 @@ fetch('./versao.json', { cache: 'no-store' })
   .catch(() => {
     document.querySelector('#versao').textContent = 'Versão de desenvolvimento';
   });
+
+  const formulario = document.querySelector('#formulario');
+const novoTitulo = document.querySelector('#novoTitulo');
+const novaCategoria = document.querySelector('#novaCategoria');
+const novoEstado = document.querySelector('#novoEstado');
+const mensagem = document.querySelector('#mensagem');
+
+formulario.addEventListener('submit', (evento) => {
+  evento.preventDefault();
+
+  const resultado = adicionarProjeto(
+    projetos,
+    novoTitulo.value,
+    novaCategoria.value,
+    novoEstado.value
+  );
+
+  if (resultado) {
+    mensagem.textContent = 'Projeto adicionado com sucesso!';
+    formulario.reset();
+    pesquisa.value = '';
+    estado.value = 'Todos';
+    apresentar();
+  } else {
+    mensagem.textContent =
+      'Dados inválidos. Verifique o título e a categoria.';
+  }
+});

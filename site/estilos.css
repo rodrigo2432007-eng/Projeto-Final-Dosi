@@ -10,3 +10,27 @@ label[for="estado"] { margin-top: 1rem; }
 article { background: white; padding: 1.3rem; border-left: 5px solid #ffcc00; }
 article h2 { margin-top: 0; }
 footer { margin-top: 2rem; font-size: .9rem; }
+
+form {
+  background: white;
+  padding: 1.3rem;
+  margin-top: 1rem;
+  border-left: 5px solid #ffcc00;
+}
+
+form input, form select {
+  margin-bottom: 1rem;
+}
+
+button {
+  background: #ffcc00;
+  border: none;
+  padding: .8rem;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#mensagem {
+  font-weight: bold;
+}
