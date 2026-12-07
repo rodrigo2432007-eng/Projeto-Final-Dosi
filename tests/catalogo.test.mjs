@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { contarProjetos, filtrarProjetos, projetos } from '../site/catalogo.js';
-
+import { contarProjetos, filtrarProjetos, projetos, filtrarEstado } from '../site/catalogo.js';
 test('a contagem corresponde ao número de projetos recebidos', () => {
   assert.equal(contarProjetos(projetos), 3);
   assert.equal(contarProjetos([]), 0);
@@ -39,4 +38,16 @@ test('o HTML contém os elementos usados pela aplicação', async () => {
 
 test('a pesquisa encontra a categoria', () => {
   assert.equal(filtrarProjetos(projetos, 'WEB').length, 2);
+});
+
+test('filtra projetos em curso', () => {
+  assert.equal(filtrarEstado(projetos, 'Em curso').length, 2);
+});
+
+test('todos os estados apresentam a lista completa', () => {
+  assert.equal(filtrarEstado(projetos, 'Todos').length, 3);
+});
+
+test('um estado inexistente devolve uma lista vazia', () => {
+  assert.deepEqual(filtrarEstado(projetos, 'Inexistente'), []);
 });

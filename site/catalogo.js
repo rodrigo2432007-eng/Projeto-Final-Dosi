@@ -8,6 +8,12 @@ export function contarProjetos(lista) {
   return lista.length;
 }
 
+export function filtrarEstado(lista, estado = 'Todos') {
+  return lista.filter((projeto) =>
+    estado === 'Todos' || projeto.estado === estado
+  );
+}
+
 export function filtrarProjetos(lista, termo = '') {
   const pesquisa = termo.trim().toLocaleLowerCase('pt-PT');
 

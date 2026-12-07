@@ -1,12 +1,14 @@
-import { projetos, filtrarProjetos, contarProjetos } from './catalogo.js';
+import { projetos, filtrarProjetos, contarProjetos, filtrarEstado } from './catalogo.js';
 
 const pesquisa = document.querySelector('#pesquisa');
+const estado = document.querySelector('#estado');
 const lista = document.querySelector('#projetos');
 const total = document.querySelector('#total');
 const vazio = document.querySelector('#vazio');
 
 function apresentar() {
-  const encontrados = filtrarProjetos(projetos, pesquisa.value);
+  const pesquisados = filtrarProjetos(projetos, pesquisa.value);
+  const encontrados = filtrarEstado(pesquisados, estado.value);
   lista.replaceChildren();
 
   for (const projeto of encontrados) {
@@ -24,6 +26,7 @@ function apresentar() {
 }
 
 pesquisa.addEventListener('input', apresentar);
+estado.addEventListener('change', apresentar);
 apresentar();
 
 fetch('./versao.json', { cache: 'no-store' })

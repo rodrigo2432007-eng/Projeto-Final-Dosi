@@ -13,6 +13,13 @@
   <main>
     <label for="pesquisa">Pesquisar por título ou categoria</label>
     <input id="pesquisa" type="search" placeholder="Por exemplo, agenda ou Web">
+    <label for="estado">Filtrar por estado</label>
+
+    <select id="estado">
+      <option value="Todos">Todos</option>
+      <option value="Em curso">Em curso</option>
+      <option value="Concluído">Concluído</option>
+    </select>
     <p id="total" aria-live="polite"></p>
     <section id="projetos" aria-label="Projetos disponíveis"></section>
     <p id="vazio" hidden>Não foram encontrados projetos.</p>
