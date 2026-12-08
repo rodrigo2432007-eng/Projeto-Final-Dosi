@@ -2,8 +2,8 @@ PROJETO FINAL DOSI
 
 1. Elementos do grupo
 - João
-- Rodrigo (Ponte de Sor)
-- Xavier (dos Acentos)
+- Rodrigo 
+- Xavier 
 
 2. Objetivo do projeto
 Este projeto foi desenvolvido no âmbito da unidade curricular de DOSI, tendo como base o projeto inicial da Ficha de Trabalho 08.
@@ -62,14 +62,11 @@ A aplicação é executada através do Docker Compose, utilizando Alpine Linux.
 - Atualização após uma máquina virtual estar desligada.
 - Recuperação da versão anterior da aplicação após uma falha.
 
-12. Observabilidade — ELK
-A integração com Elasticsearch, Logstash, Kibana e Filebeat encontra-se em desenvolvimento.
-
-13. Estado do projeto
+12. Estado do projeto
 A aplicação, os testes, a colaboração, a pipeline CI/CD e a configuração das máquinas virtuais encontram-se concluídos.
 Falta concluir a implementação da observabilidade com ELK.
 
-14. Referências
+13. Referências
 - Ficha de Trabalho 08 — CI/CD.
 - Ficha de Trabalho 10 — ELK.
 - Materiais disponibilizados pelo docente de DOSI.
